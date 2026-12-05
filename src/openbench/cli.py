@@ -119,6 +119,11 @@ def build_parser() -> argparse.ArgumentParser:
     val_parser = subparsers.add_parser(
         "validate-dataset",
         help="Validate a JSONL dataset file or directory of JSONL files.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=_examples(
+            "openbench validate-dataset datasets/reasoning/sample.jsonl",
+            "openbench validate-dataset datasets/reasoning --quality-checks --output audit.md",
+        ),
     )
     val_parser.add_argument(
         "dataset_path",
@@ -547,6 +552,12 @@ def build_parser() -> argparse.ArgumentParser:
     runs_verify_p = runs_subparsers.add_parser(
         "verify",
         help="Verify cryptographic SHA-256 artifact checksums and provenance of a run.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=_examples(
+            "openbench runs verify run_<id>",
+            "openbench runs verify run_<id> --quality-checks --audit-output audit.md",
+            "openbench runs verify grp_<id> --format json",
+        ),
     )
     runs_verify_p.add_argument("run_id", type=str)
     runs_verify_p.add_argument("--experiments-dir", type=str, default=None)
@@ -564,6 +575,11 @@ def build_parser() -> argparse.ArgumentParser:
     runs_resume_p = runs_subparsers.add_parser(
         "resume",
         help="Resume an interrupted or partial provider-executed experiment run.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=_examples(
+            "openbench runs resume run_<id>",
+            "openbench runs resume run_<id> --experiments-dir experiments",
+        ),
     )
     runs_resume_p.add_argument("run_id", type=str)
     runs_resume_p.add_argument("--experiments-dir", type=str, default=None)
@@ -732,6 +748,11 @@ def build_parser() -> argparse.ArgumentParser:
     card_parser = subparsers.add_parser(
         "dataset-card",
         help="v0.5.0: generate a dataset card (facts computed from the data, author sections left as TODO).",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=_examples(
+            "openbench dataset-card datasets/reasoning/sample.jsonl",
+            "openbench dataset-card datasets/reasoning/sample.jsonl --format html --output dataset-card.html",
+        ),
     )
     card_parser.add_argument("dataset_path", type=str)
     card_parser.add_argument(
@@ -935,12 +956,28 @@ def build_parser() -> argparse.ArgumentParser:
     pc.add_argument("--show-reference", action="store_true", help="Include reference answers in tasks.")
     pc.add_argument("--csv", action="store_true", help="Also write tasks.csv.")
     pc.add_argument("--overwrite", action="store_true", help="Allow overwriting existing task files.")
-    pv = pref_sub.add_parser("validate", help="Validate completed annotation files against a task key.")
+    pv = pref_sub.add_parser(
+        "validate",
+        help="Validate completed annotation files against a task key.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=_examples(
+            "openbench preferences validate --key prefs/tasks.key.json --annotations prefs/annotations.jsonl",
+            "openbench preferences validate --key prefs/tasks.key.json --annotations annotator_a.jsonl annotator_b.jsonl --format json",
+        ),
+    )
     pv.add_argument("--key", required=True, type=str)
     pv.add_argument("--annotations", required=True, nargs="+")
     pv.add_argument("--annotators", type=str, default=None, help="Optional roster file (one annotator ID per line).")
     pv.add_argument("--format", choices=["text", "json"], default="text")
-    pa = pref_sub.add_parser("analyze", help="Analyse validated annotations (win rates, agreement, optional Elo).")
+    pa = pref_sub.add_parser(
+        "analyze",
+        help="Analyse validated annotations (win rates, agreement, optional Elo).",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=_examples(
+            "openbench preferences analyze --key prefs/tasks.key.json --annotations prefs/annotations.jsonl",
+            "openbench preferences analyze --key prefs/tasks.key.json --annotations prefs/annotations.jsonl --elo --output preference-report.md",
+        ),
+    )
     pa.add_argument("--key", required=True, nargs="+")
     pa.add_argument("--annotations", required=True, nargs="+")
     pa.add_argument("--annotators", type=str, default=None)
